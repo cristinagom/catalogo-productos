@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de productos</title>
+  <link rel="stylesheet" th:href="@{/css/formulario.css}">
+</head>
+<body>
+  <main class="panel">
+    <header class="cabecera">
+      <h1>Catálogo de productos</h1>
+      <a class="boton" th:href="@{/productos/nuevo}">Nuevo producto</a>
+    </header>
+    <p class="mensaje" role="status" th:if="${mensaje}" th:text="${mensaje}"></p>
+    <form class="busqueda" method="get" th:action="@{/productos}">
+      <label for="buscar">Nombre del producto</label>
+      <input id="buscar" type="search" name="nombre" th:value="${nombre}">
+      <button type="submit">Buscar</button>
+    </form>
+    <p th:if="${#lists.isEmpty(productos)}">No hay productos para esta búsqueda.</p>
+    <table th:unless="${#lists.isEmpty(productos)}">
+      <caption>Productos del catálogo</caption>
+      <thead><tr><th scope="col">Nombre</th><th scope="col">Marca</th></tr></thead>
+      <tbody>
+        <tr th:each="producto : ${productos}">
+          <td th:text="${producto.nombre}"></td>
+          <td th:text="${producto.marca}"></td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

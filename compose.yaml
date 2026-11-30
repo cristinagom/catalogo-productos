@@ -1,0 +1,26 @@
+services:
+  catalogo:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+  postgres:
+    image: postgres:17
+    profiles: [sql]
+    environment:
+      POSTGRES_DB: inventario
+      POSTGRES_USER: catalogo
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-aula-local}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres:/var/lib/postgresql/data
+  mongo:
+    image: mongo:8.0
+    profiles: [nosql]
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongo:/data/db
+volumes:
+  postgres:
+  mongo:

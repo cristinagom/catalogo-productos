@@ -1,0 +1,9 @@
+type Producto {
+  id: ID!
+  nombre: String!
+  marca: String!
+}
+
+type Query {
+  productos(nombre: String): [Producto!]!
+}

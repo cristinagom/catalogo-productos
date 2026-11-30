@@ -1,0 +1,13 @@
+{
+  "name": "catalogo-productos",
+  "private": true,
+  "scripts": {
+    "css": "tailwindcss -i ./catalogo/src/main/resources/tailwind.css -o ./catalogo/src/main/resources/static/css/tailwind.css --minify",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuevo producto</title>
+  <link rel="stylesheet" th:if="${usarTailwind}"
+        th:href="@{/css/tailwind.css}">
+  <link rel="stylesheet" th:href="@{/css/formulario.css}">
+</head>
+<body>
+  <main class="panel formulario mx-auto sm:px-8">
+    <a th:href="@{/productos}">Volver al catálogo</a>
+    <h1>Nuevo producto</h1>
+    <form method="post" th:action="@{/productos}" th:object="${producto}">
+      <div class="campo">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" th:field="*{nombre}" maxlength="150"
+               th:attr="aria-invalid=${#fields.hasErrors('nombre')}" aria-describedby="error-nombre">
+        <p id="error-nombre" class="error" th:errors="*{nombre}"></p>
+      </div>
+      <div class="campo">
+        <label for="marca">Marca</label>
+        <input id="marca" th:field="*{marca}" maxlength="120"
+               th:attr="aria-invalid=${#fields.hasErrors('marca')}" aria-describedby="error-marca">
+        <p id="error-marca" class="error" th:errors="*{marca}"></p>
+      </div>
+      <button class="rounded-lg" type="submit">Guardar producto</button>
+    </form>
+  </main>
+</body>
+</html>

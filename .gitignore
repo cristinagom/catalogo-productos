@@ -1,0 +1,11 @@
+target/
+node_modules/
+playwright-report/
+test-results/
+tailwind.css.map
+/catalogo/src/main/resources/static/css/tailwind.css
+.idea/
+*.iml
+.DS_Store
+.env
+.env.*
